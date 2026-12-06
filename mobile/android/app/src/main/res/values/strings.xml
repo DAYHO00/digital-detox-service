@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">OFF LEAGUE</string>
+    <string name="focus_accessibility_description">집중 시간에 화면 전환을 감지해 제한 화면을 표시합니다. 앱 이름이나 화면 내용을 서버에 보내지 않습니다.</string>
+</resources>
