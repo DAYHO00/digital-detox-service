@@ -39,7 +39,11 @@ jobs:
       - run: npx tsc --noEmit
       - run: npm run lint
       - run: npm test -- --runInBand
-      - run: |
-          sdkmanager 'platforms;android-36' 'build-tools;36.0.0' 'ndk;27.1.12297006' 'cmake;3.22.1'
-          cd android
-          sh gradlew assembleDebug -PreactNativeArchitectures=x86_64
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v4
+        with:
+          cmdline-tools-version: '12266719'
+          packages: 'platform-tools platforms;android-36 build-tools;36.0.0 ndk;27.1.12297006 cmake;3.22.1'
+      - name: Build Android debug APK
+        working-directory: mobile/android
+        run: sh gradlew assembleDebug -PreactNativeArchitectures=x86_64

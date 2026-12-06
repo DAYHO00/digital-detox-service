@@ -16,7 +16,7 @@ public final class Api {
 
     public static String required(String value, int max) {
         if (value == null || value.isBlank() || value.strip().length() > max) {
-            throw error(HttpStatus.BAD_REQUEST, "입력값 길이를 확인해 주세요.");
+            throw error(HttpStatus.BAD_REQUEST, "입력값 길이를 확인해 주세요!");
         }
         return value.strip();
     }
